@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RentalReport, sumExtensions, sumTotal, type ReportRental } from "@/models/rental-report";
+import { RentalReport, type ReportRental } from "@/models/rental-report";
 import { parseDate } from "@/lib/dates";
 
 // Rental 1 was extended twice (Rp 40.000 and Rp 20.000).
@@ -28,13 +28,13 @@ describe("RentalReport", () => {
   it("UT-31 perTenant(2) returns only that tenant's rentals and sums them", () => {
     const list = report.perTenant(2);
     expect(ids(list)).toEqual([2, 4]);
-    expect(sumTotal(list)).toBe(155000);
+    expect(RentalReport.sumTotal(list)).toBe(155000);
   });
 
   it("UT-44 perTenant(1) counts extension payments: new rentals Rp35.000 + extensions Rp60.000 = Rp95.000", () => {
     const list = report.perTenant(1);
-    expect(sumTotal(list)).toBe(35000);
-    expect(sumExtensions(list)).toBe(60000);
-    expect(sumTotal(list) + sumExtensions(list)).toBe(95000);
+    expect(RentalReport.sumTotal(list)).toBe(35000);
+    expect(RentalReport.sumExtensions(list)).toBe(60000);
+    expect(RentalReport.sumTotal(list) + RentalReport.sumExtensions(list)).toBe(95000);
   });
 });

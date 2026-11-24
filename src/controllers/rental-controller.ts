@@ -1,12 +1,12 @@
 // Rental controller: a tenant makes a new rental and sees their rentals.
 import { parseDate, today } from "@/lib/dates";
-import { toGarage, toRental } from "@/lib/mappers";
+import { toGarage, toRental, type RentalWithDetails, type RentalWithTenant } from "@/lib/mappers";
 import prisma from "@/lib/prisma";
 import { saveUpload } from "@/lib/upload";
 import { Garage } from "@/models/garage";
 import { Rental } from "@/models/rental";
 import type { RentalType, VehicleType } from "@/models/types";
-import { createVehicle } from "@/models/vehicle";
+import { Vehicle } from "@/models/vehicle";
 import { getUser } from "./user-controller";
 
 /** The values typed in the "Sewa Garasi Baru" form. */
@@ -67,7 +67,7 @@ export async function createRental(
   const plateNumber = input.vehicleType === "BICYCLE" ? null : input.plateNumber;
   const batteryKwh = input.vehicleType === "EV" ? input.batteryKwh : null;
   const batteryPercent = input.vehicleType === "EV" ? input.batteryPercent : null;
-  const vehicle = createVehicle(input.vehicleType, 0, plateNumber, input.brandModel, batteryKwh, batteryPercent);
+  const vehicle = Vehicle.create(input.vehicleType, 0, plateNumber, input.brandModel, batteryKwh, batteryPercent);
   if (!garage.isCompatibleWith(vehicle)) throw new Error("Kendaraan ini tidak boleh di garasi tersebut.");
 
   // 4. End date and total are calculated by the Rental class (never trust the browser)
@@ -111,7 +111,7 @@ export async function createRental(
 }
 
 /** All rentals of one tenant, newest first ("Sewa Saya" page). */
-export async function listTenantRentals(userId: number) {
+export async function listTenantRentals(userId: number): Promise<RentalWithDetails[]> {
   return prisma.rental.findMany({
     where: { userId },
     include: { garage: true, vehicle: true },
@@ -120,7 +120,7 @@ export async function listTenantRentals(userId: number) {
 }
 
 /** Rentals that are running today (step 1 of use case "Extend rental"). */
-export async function listRentalsActiveToday() {
+export async function listRentalsActiveToday(): Promise<RentalWithTenant[]> {
   const rows = await prisma.rental.findMany({
     include: { garage: true, vehicle: true, user: true },
     orderBy: { endDate: "asc" },

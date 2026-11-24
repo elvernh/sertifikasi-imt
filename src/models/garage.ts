@@ -2,13 +2,13 @@
 import type { GarageStatus, GarageType } from "./types";
 import type { Vehicle } from "./vehicle";
 
-const PREFIX: Record<GarageType, string> = { BICYCLE: "S", CAR: "C", EV: "E" };
-const MAX_PER_TYPE = 999;
-
 /** A period a garage is already booked for. The end date itself is free again. */
 export type Booking = { startDate: Date; endDate: Date };
 
 export class Garage {
+  private static readonly PREFIX: Record<GarageType, string> = { BICYCLE: "S", CAR: "C", EV: "E" };
+  private static readonly MAX_PER_TYPE = 999;
+
   constructor(
     readonly id: string,
     readonly type: GarageType,
@@ -23,13 +23,13 @@ export class Garage {
    */
   static generateIds(type: GarageType, lastNumber: number, count: number): string[] {
     if (count < 1) throw new Error("Jumlah garasi minimal 1.");
-    if (lastNumber + count > MAX_PER_TYPE) {
-      throw new Error(`Maksimum ${MAX_PER_TYPE} garasi per tipe.`);
+    if (lastNumber + count > Garage.MAX_PER_TYPE) {
+      throw new Error(`Maksimum ${Garage.MAX_PER_TYPE} garasi per tipe.`);
     }
     const ids: string[] = [];
     for (let i = 1; i <= count; i++) {
       const number = String(lastNumber + i).padStart(3, "0");
-      ids.push(PREFIX[type] + number);
+      ids.push(Garage.PREFIX[type] + number);
     }
     return ids;
   }

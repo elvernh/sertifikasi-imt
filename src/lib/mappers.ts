@@ -9,7 +9,15 @@ import { Garage } from "@/models/garage";
 import { Rental } from "@/models/rental";
 import type { GarageStatus, GarageType, RentalType, Role, UserStatus, VehicleType } from "@/models/types";
 import { User } from "@/models/user";
-import { createVehicle, type Vehicle } from "@/models/vehicle";
+import { Vehicle } from "@/models/vehicle";
+
+export type { GarageRow, RentalRow, UserRow, VehicleRow };
+
+/** A rental row together with its garage and vehicle rows. */
+export type RentalWithDetails = RentalRow & { garage: GarageRow; vehicle: VehicleRow };
+
+/** A rental row together with its garage, vehicle and tenant rows. */
+export type RentalWithTenant = RentalWithDetails & { user: UserRow };
 
 export function toUser(row: UserRow): User {
   return new User(
@@ -29,7 +37,7 @@ export function toGarage(row: GarageRow): Garage {
 }
 
 export function toVehicle(row: VehicleRow): Vehicle {
-  return createVehicle(
+  return Vehicle.create(
     row.type as VehicleType,
     row.id,
     row.plateNumber,
@@ -39,8 +47,8 @@ export function toVehicle(row: VehicleRow): Vehicle {
   );
 }
 
-/** A rental row together with its garage and vehicle rows. */
-export function toRental(row: RentalRow & { garage: GarageRow; vehicle: VehicleRow }): Rental {
+/** Turns a rental row (with its garage and vehicle rows) into a Rental object. */
+export function toRental(row: RentalWithDetails): Rental {
   const rental = new Rental(
     row.id,
     row.rentalType as RentalType,

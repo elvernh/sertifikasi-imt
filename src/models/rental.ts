@@ -4,9 +4,9 @@ import type { Garage } from "./garage";
 import type { RentalType } from "./types";
 import type { Vehicle } from "./vehicle";
 
-export const MONTHLY_PRICE_MULTIPLIER = 25; // monthly price = 25 x daily price
-
 export class Rental {
+  static readonly MONTHLY_PRICE_MULTIPLIER = 25; // monthly price = 25 x daily price
+
   rentalCost = 0;
   chargingCost = 0;
   totalCost = 0;
@@ -42,7 +42,12 @@ export class Rental {
     if (rentalType === "MONTHLY") {
       return addMonths(startDate, 1);
     }
-    return addDays(startDate, Rental.checkedDays(days, startDate));
+    // Daily rentals must be between 1 and the number of days in the start month
+    const max = Rental.maxDailyDays(startDate);
+    if (days === null || days < 1 || days > max) {
+      throw new Error(`Jumlah hari harus 1 sampai ${max}.`);
+    }
+    return addDays(startDate, days);
   }
 
   calculateEndDate(): Date {
@@ -52,9 +57,10 @@ export class Rental {
   /** Rental cost + charging cost. Also stores each part on the object. */
   calculateTotal(): number {
     if (this.rentalType === "MONTHLY") {
-      this.rentalCost = MONTHLY_PRICE_MULTIPLIER * this.garage.dailyPrice;
+      this.rentalCost = Rental.MONTHLY_PRICE_MULTIPLIER * this.garage.dailyPrice;
     } else {
-      this.rentalCost = this.garage.dailyPrice * Rental.checkedDays(this.days, this.startDate);
+      // days was already checked by endDateFor() when this object was created
+      this.rentalCost = this.garage.dailyPrice * (this.days ?? 0);
     }
 
     // Only an electric car in an EV garage is charged to full.
@@ -68,15 +74,5 @@ export class Rental {
   /** True if the rental covers this date (the end date itself is free again). */
   isActiveOn(date: Date): boolean {
     return this.startDate <= date && date < this.endDate;
-  }
-
-  /** Daily rentals must be between 1 and the number of days in the start month. */
-  private static checkedDays(days: number | null, startDate: Date): number {
-    const value = days ?? 0;
-    const max = Rental.maxDailyDays(startDate);
-    if (value < 1 || value > max) {
-      throw new Error(`Jumlah hari harus 1 sampai ${max}.`);
-    }
-    return value;
   }
 }

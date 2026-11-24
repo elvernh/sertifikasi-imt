@@ -34,14 +34,14 @@ export class RentalReport {
   perTenant(tenantId: number): ReportRental[] {
     return this.rentals.filter((r) => r.userId === tenantId);
   }
-}
 
-/** Adds up the total cost of a list of rentals (what was paid when each rental was made). */
-export function sumTotal(rentals: ReportRental[]): number {
-  return rentals.reduce((sum, r) => sum + r.totalCost, 0);
-}
+  /** Adds up the total cost of a list of rentals (what was paid when each rental was made). */
+  static sumTotal(rentals: ReportRental[]): number {
+    return rentals.reduce((sum, r) => sum + r.totalCost, 0);
+  }
 
-/** Adds up the extension payments of a list of rentals. */
-export function sumExtensions(rentals: ReportRental[]): number {
-  return rentals.reduce((sum, r) => sum + r.extensions.reduce((s, e) => s + e.amountDue, 0), 0);
+  /** Adds up the extension payments of a list of rentals. */
+  static sumExtensions(rentals: ReportRental[]): number {
+    return rentals.reduce((sum, r) => sum + r.extensions.reduce((s, e) => s + e.amountDue, 0), 0);
+  }
 }

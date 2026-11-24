@@ -8,6 +8,21 @@ export abstract class Vehicle {
     readonly brandModel: string,
   ) {}
 
+  /** Builds the right child class from the vehicle type chosen in the form (factory method). */
+  static create(
+    type: VehicleType,
+    id: number,
+    plateNumber: string | null,
+    brandModel: string,
+    batteryKwh: number | null,
+    batteryPercent: number | null,
+  ): Vehicle {
+    if (type === "BICYCLE") return new Bicycle(id, null, brandModel);
+    if (type === "MOTORCYCLE") return new Motorcycle(id, plateNumber, brandModel);
+    if (type === "CAR") return new Car(id, plateNumber, brandModel);
+    return new ElectricCar(id, plateNumber, brandModel, batteryKwh ?? 0, batteryPercent ?? 0);
+  }
+
   /** Which garage types this vehicle may park in. Each child class decides. */
   abstract allowedGarageTypes(): GarageType[];
 
@@ -60,19 +75,4 @@ export class ElectricCar extends Vehicle {
   chargingCost(kwhPrice: number): number {
     return Math.round(this.kwhToFull() * kwhPrice);
   }
-}
-
-/** Builds the right Vehicle child class from the vehicle type chosen in the form. */
-export function createVehicle(
-  type: VehicleType,
-  id: number,
-  plateNumber: string | null,
-  brandModel: string,
-  batteryKwh: number | null,
-  batteryPercent: number | null,
-): Vehicle {
-  if (type === "BICYCLE") return new Bicycle(id, null, brandModel);
-  if (type === "MOTORCYCLE") return new Motorcycle(id, plateNumber, brandModel);
-  if (type === "CAR") return new Car(id, plateNumber, brandModel);
-  return new ElectricCar(id, plateNumber, brandModel, batteryKwh ?? 0, batteryPercent ?? 0);
 }

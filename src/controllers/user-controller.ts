@@ -1,5 +1,5 @@
 // User controller: read users and let the admin approve or reject new tenants.
-import { toUser } from "@/lib/mappers";
+import { toUser, type UserRow } from "@/lib/mappers";
 import prisma from "@/lib/prisma";
 import type { User } from "@/models/user";
 
@@ -10,7 +10,7 @@ export async function getUser(userId: number): Promise<User> {
 }
 
 /** Tenants that registered and wait for the admin (use case "Verify registration"). */
-export async function listPendingTenants() {
+export async function listPendingTenants(): Promise<UserRow[]> {
   return prisma.user.findMany({
     where: { role: "TENANT", status: "PENDING" },
     orderBy: { id: "asc" },

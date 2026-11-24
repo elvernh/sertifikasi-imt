@@ -1,7 +1,7 @@
 // Report controller: builds the four rental report tables for the admin.
 import { formatDate } from "@/lib/dates";
 import prisma from "@/lib/prisma";
-import { RentalReport, sumExtensions, sumTotal, type ReportRental } from "@/models/rental-report";
+import { RentalReport, type ReportRental } from "@/models/rental-report";
 import { GARAGE_TYPE_LABEL, GARAGE_TYPES } from "@/models/types";
 
 export const MONTH_NAMES = [
@@ -15,15 +15,18 @@ export const MONTH_NAMES = [
  */
 export type ReportRow = { label: string; count: number; rentalTotal: number; extensionTotal: number; total: number };
 
+/** The four report tables shown on the report page. */
+export type ReportTables = { perMonth: ReportRow[]; perDay: ReportRow[]; perGarageType: ReportRow[]; perTenant: ReportRow[] };
+
 /** Turns a label and a list of rentals into one report line. */
 function toRow(label: string, rentals: ReportRental[]): ReportRow {
-  const rentalTotal = sumTotal(rentals);
-  const extensionTotal = sumExtensions(rentals);
+  const rentalTotal = RentalReport.sumTotal(rentals);
+  const extensionTotal = RentalReport.sumExtensions(rentals);
   return { label, count: rentals.length, rentalTotal, extensionTotal, total: rentalTotal + extensionTotal };
 }
 
 /** Use case "View rental report": per month (in a year), per day (in a month), per garage type, per tenant. */
-export async function getRentalReport(year: number, month: number) {
+export async function getRentalReport(year: number, month: number): Promise<ReportTables> {
   const rentals = await prisma.rental.findMany({
     include: { garage: true, extensions: { select: { amountDue: true } } },
     orderBy: { startDate: "asc" },

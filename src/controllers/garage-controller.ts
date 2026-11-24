@@ -1,9 +1,18 @@
 // Garage controller: create garages, list them and keep their status up to date.
 import { formatDate, today } from "@/lib/dates";
-import { toGarage } from "@/lib/mappers";
+import { toGarage, type GarageRow } from "@/lib/mappers";
 import prisma from "@/lib/prisma";
 import { Garage } from "@/models/garage";
 import type { GarageType } from "@/models/types";
+
+/** One garage for the new rental form, with the periods it is already booked. */
+export type GarageOption = {
+  id: string;
+  type: string;
+  dailyPrice: number;
+  kwhPrice: number;
+  bookings: { start: string; end: string }[];
+};
 
 /**
  * Use case "Create garages": make `count` garages of one type at once.
@@ -66,7 +75,7 @@ export async function updateGarageStatuses(): Promise<void> {
 }
 
 /** All garages with an up-to-date status (admin garage page). */
-export async function listGarages() {
+export async function listGarages(): Promise<GarageRow[]> {
   await updateGarageStatuses();
   return prisma.garage.findMany({ orderBy: { id: "asc" } });
 }
@@ -75,7 +84,7 @@ export async function listGarages() {
  * Garages for the new rental form, each with its upcoming bookings,
  * so the form can show only the garages that are free for the chosen period.
  */
-export async function listGaragesForRentForm() {
+export async function listGaragesForRentForm(): Promise<GarageOption[]> {
   await updateGarageStatuses();
   const rows = await prisma.garage.findMany({
     orderBy: { id: "asc" },

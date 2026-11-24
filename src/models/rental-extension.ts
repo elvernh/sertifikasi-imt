@@ -1,6 +1,6 @@
 // An extension of an existing rental (done by the admin).
 import { addMonths, daysBetween } from "@/lib/dates";
-import { MONTHLY_PRICE_MULTIPLIER, type Rental } from "./rental";
+import { Rental } from "./rental";
 
 /** The extra period split into whole months and leftover days, and what it costs. */
 export type ExtensionCost = { months: number; days: number; amount: number };
@@ -33,7 +33,7 @@ export class RentalExtension {
     const days = daysBetween(addMonths(oldEndDate, months), newEndDate);
 
     // 3. Months at the monthly price + days at the daily price (days capped at one month)
-    const monthlyPrice = MONTHLY_PRICE_MULTIPLIER * dailyPrice;
+    const monthlyPrice = Rental.MONTHLY_PRICE_MULTIPLIER * dailyPrice;
     const amount = months * monthlyPrice + Math.min(days * dailyPrice, monthlyPrice);
     return { months, days, amount };
   }

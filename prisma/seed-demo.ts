@@ -10,7 +10,7 @@ import { Garage } from "../src/models/garage";
 import { Rental } from "../src/models/rental";
 import { RentalExtension } from "../src/models/rental-extension";
 import type { GarageStatus, GarageType, RentalType, VehicleType } from "../src/models/types";
-import { createVehicle } from "../src/models/vehicle";
+import { Vehicle } from "../src/models/vehicle";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { addDays, today } from "../src/lib/dates";
 
@@ -48,7 +48,7 @@ async function addRental(
 ) {
   const g = await prisma.garage.findUniqueOrThrow({ where: { id: garageId } });
   const garage = new Garage(g.id, g.type as GarageType, g.dailyPrice, g.kwhPrice ?? 0, g.status as GarageStatus);
-  const vehicleModel = createVehicle(vehicle.type, 0, vehicle.plate, vehicle.brand, vehicle.battery, vehicle.percent);
+  const vehicleModel = Vehicle.create(vehicle.type, 0, vehicle.plate, vehicle.brand, vehicle.battery, vehicle.percent);
   const rental = new Rental(0, rentalType, days, startDate, garage, vehicleModel);
   rental.calculateTotal();
 

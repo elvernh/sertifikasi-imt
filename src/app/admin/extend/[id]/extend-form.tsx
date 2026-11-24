@@ -5,7 +5,7 @@
 import { useActionState, useState } from "react";
 import { addDays, daysBetween, formatDate, parseDate } from "@/lib/dates";
 import { formatRupiah } from "@/lib/format";
-import { MONTHLY_PRICE_MULTIPLIER } from "@/models/rental";
+import { Rental } from "@/models/rental";
 import { RentalExtension } from "@/models/rental-extension";
 import { extendRental } from "./actions";
 
@@ -19,7 +19,7 @@ export default function ExtendForm({ rentalId, oldEndDate, dailyPrice }: Props) 
   const extraDays = newEndDate ? daysBetween(parseDate(oldEndDate), parseDate(newEndDate)) : 0;
   const earliest = formatDate(addDays(parseDate(oldEndDate), 1));
   const cost = extraDays > 0 ? RentalExtension.costFor(parseDate(oldEndDate), parseDate(newEndDate), dailyPrice) : null;
-  const monthlyPrice = MONTHLY_PRICE_MULTIPLIER * dailyPrice;
+  const monthlyPrice = Rental.MONTHLY_PRICE_MULTIPLIER * dailyPrice;
   const daysCapped = cost !== null && cost.days * dailyPrice > monthlyPrice;
 
   return (

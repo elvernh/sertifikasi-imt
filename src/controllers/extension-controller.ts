@@ -1,13 +1,13 @@
 // Extension controller: the admin moves a rental's end date and records the payment.
 import { parseDate, today } from "@/lib/dates";
-import { toRental } from "@/lib/mappers";
+import { toRental, type RentalWithTenant } from "@/lib/mappers";
 import prisma from "@/lib/prisma";
 import { saveUpload } from "@/lib/upload";
 import { Garage } from "@/models/garage";
 import { RentalExtension } from "@/models/rental-extension";
 
 /** One rental with its garage, vehicle and tenant (null if the id does not exist). */
-export async function getRentalForExtension(rentalId: number) {
+export async function getRentalForExtension(rentalId: number): Promise<RentalWithTenant | null> {
   return prisma.rental.findUnique({
     where: { id: rentalId },
     include: { garage: true, vehicle: true, user: true },

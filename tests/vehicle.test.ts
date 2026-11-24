@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Bicycle, Car, ElectricCar, Motorcycle, createVehicle } from "@/models/vehicle";
+import { Bicycle, Car, ElectricCar, Motorcycle, Vehicle } from "@/models/vehicle";
 
 describe("Vehicle.chargingCost", () => {
   it("UT-20 normal vehicles cost nothing to charge", () => {
@@ -25,15 +25,15 @@ describe("Vehicle.chargingCost", () => {
   });
 });
 
-describe("createVehicle", () => {
+describe("Vehicle.create", () => {
   it("UT-22 builds the right child class from the vehicle type", () => {
-    expect(createVehicle("BICYCLE", 1, "X", "Polygon", null, null)).toBeInstanceOf(Bicycle);
-    expect(createVehicle("MOTORCYCLE", 1, "B 1 A", "Honda Beat", null, null)).toBeInstanceOf(Motorcycle);
-    expect(createVehicle("CAR", 1, "B 1 A", "Toyota Avanza", null, null)).toBeInstanceOf(Car);
-    expect(createVehicle("EV", 1, "B 1 A", "Hyundai Ioniq 5", 60, 0)).toBeInstanceOf(ElectricCar);
+    expect(Vehicle.create("BICYCLE", 1, "X", "Polygon", null, null)).toBeInstanceOf(Bicycle);
+    expect(Vehicle.create("MOTORCYCLE", 1, "B 1 A", "Honda Beat", null, null)).toBeInstanceOf(Motorcycle);
+    expect(Vehicle.create("CAR", 1, "B 1 A", "Toyota Avanza", null, null)).toBeInstanceOf(Car);
+    expect(Vehicle.create("EV", 1, "B 1 A", "Hyundai Ioniq 5", 60, 0)).toBeInstanceOf(ElectricCar);
   });
 
   it("UT-23 a bicycle never keeps a plate number", () => {
-    expect(createVehicle("BICYCLE", 1, "B 1 A", "Polygon", null, null).plateNumber).toBeNull();
+    expect(Vehicle.create("BICYCLE", 1, "B 1 A", "Polygon", null, null).plateNumber).toBeNull();
   });
 });

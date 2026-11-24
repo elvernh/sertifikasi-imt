@@ -14,18 +14,11 @@ import {
   type RentalType,
   type VehicleType,
 } from "@/models/types";
-import { createVehicle, ElectricCar } from "@/models/vehicle";
+import { ElectricCar, Vehicle } from "@/models/vehicle";
 import { addDays, formatDate, parseDate, today } from "@/lib/dates";
 import { formatRupiah } from "@/lib/format";
+import type { GarageOption } from "@/controllers/garage-controller";
 import { createRental } from "./actions";
-
-type GarageOption = {
-  id: string;
-  type: string;
-  dailyPrice: number;
-  kwhPrice: number;
-  bookings: { start: string; end: string }[];
-};
 
 export default function RentForm({ garages }: { garages: GarageOption[] }) {
   const [state, formAction, pending] = useActionState(createRental, { error: "" });
@@ -58,7 +51,7 @@ export default function RentForm({ garages }: { garages: GarageOption[] }) {
   // Which garages fit this vehicle (rule from the Vehicle classes) and are free for the period.
   const percentOk = Number.isInteger(batteryPercent) && batteryPercent >= 0 && batteryPercent <= 100;
   if (vehicleType === "EV" && !percentOk) previewError = "Sisa baterai harus angka 0 sampai 100 (%).";
-  const vehicle = createVehicle(vehicleType, 0, "", "", batteryKwh, percentOk ? batteryPercent : 0);
+  const vehicle = Vehicle.create(vehicleType, 0, "", "", batteryKwh, percentOk ? batteryPercent : 0);
   const allowedTypes = vehicle.allowedGarageTypes();
   const periodEnd = endDate ?? addDays(startDate, 1);
   const freeGarages = startOk
