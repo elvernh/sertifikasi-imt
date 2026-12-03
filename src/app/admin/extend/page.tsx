@@ -2,6 +2,7 @@ import Link from "next/link";
 import * as rentalController from "@/controllers/rental-controller";
 import { formatDate, today } from "@/lib/dates";
 
+// Use case diagram: "Extend rental" (actor: Admin), step 1
 // Page /admin/extend (admin only): garages rented today, step 1 of "Perpanjang Sewa".
 export default async function ExtendListPage({ searchParams }: PageProps<"/admin/extend">) {
   const { saved } = await searchParams;

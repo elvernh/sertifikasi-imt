@@ -15,6 +15,7 @@ export const MONTH_NAMES = [
  */
 export type ReportRow = { label: string; count: number; rentalTotal: number; extensionTotal: number; total: number };
 
+// Use case diagram: "View rental report" (helper: one table line)
 /** Turns a label and a list of rentals into one report line. */
 function toRow(label: string, rentals: ReportRental[]): ReportRow {
   const rentalTotal = sumTotal(rentals);
@@ -22,6 +23,7 @@ function toRow(label: string, rentals: ReportRental[]): ReportRow {
   return { label, count: rentals.length, rentalTotal, extensionTotal, total: rentalTotal + extensionTotal };
 }
 
+// Use case diagram: "View rental report" (actor: Admin); «extend» "Per month", "Per day", "Per garage type", "Per tenant"
 /** Use case "View rental report": per month (in a year), per day (in a month), per garage type, per tenant. */
 export async function getRentalReport(year: number, month: number) {
   const rentals = await prisma.rental.findMany({

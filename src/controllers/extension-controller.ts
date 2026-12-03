@@ -6,6 +6,7 @@ import { saveUpload } from "@/lib/upload";
 import { Garage } from "@/models/garage";
 import { RentalExtension } from "@/models/rental-extension";
 
+// Use case diagram: "Extend rental" (actor: Admin), step 2: the chosen rental
 /** One rental with its garage, vehicle and tenant (null if the id does not exist). */
 export async function getRentalForExtension(rentalId: number) {
   return prisma.rental.findUnique({
@@ -14,6 +15,7 @@ export async function getRentalForExtension(rentalId: number) {
   });
 }
 
+// Use case diagram: "Extend rental" (actor: Admin); «include» "Calculate remaining cost", "Upload payment proof"
 /**
  * Use case "Extend rental": calculate the remaining cost, save the extension
  * and move the rental's end date. Returns the amount to pay.

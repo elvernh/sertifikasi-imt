@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import * as authController from "@/controllers/auth-controller";
 import { errorMessage, readText } from "@/lib/form";
 
+// Use case diagram: "Register" (actor: Tenant)
 /** Register form: the controller checks the values and saves the new tenant. */
 export async function register(formData: FormData): Promise<void> {
   try {

@@ -3,6 +3,7 @@ import { formatRupiah } from "@/lib/format";
 import { GARAGE_TYPE_LABEL, GARAGE_TYPES, type GarageType } from "@/models/types";
 import { createGarages } from "./actions";
 
+// Use case diagram: "Create Garages" (actor: Admin)
 // Page /admin/garages (admin only): create garages and see all garages.
 export default async function GaragesPage({ searchParams }: PageProps<"/admin/garages">) {
   const { error, created } = await searchParams;

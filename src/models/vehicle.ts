@@ -8,9 +8,11 @@ export abstract class Vehicle {
     readonly brandModel: string,
   ) {}
 
+  // Use case diagram: «include» "Choose available garage" (which garage types fit)
   /** Which garage types this vehicle may park in. Each child class decides. */
   abstract allowedGarageTypes(): GarageType[];
 
+// Use case diagram: «include» "Calculate total cost" (charging part)
   /** Cost to charge the battery to full. Normal vehicles have no battery, so 0. */
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   chargingCost(kwhPrice: number): number {
@@ -51,17 +53,20 @@ export class ElectricCar extends Vehicle {
     return ["CAR", "EV"];
   }
 
+// Use case diagram: «include» "Calculate total cost" (charging part)
   /** kWh needed to charge to full: capacity x (100 - % left) / 100. */
   kwhToFull(): number {
     return (this.batteryKwh * (100 - this.batteryPercent)) / 100;
   }
 
+// Use case diagram: «include» "Calculate total cost" (charging part)
   /** Charge from the % left up to full: kWh needed x price per kWh (whole rupiah). */
   chargingCost(kwhPrice: number): number {
     return Math.round(this.kwhToFull() * kwhPrice);
   }
 }
 
+// Use case diagram: "New Rental" (builds the vehicle the tenant entered)
 /** Builds the right Vehicle child class from the vehicle type chosen in the form. */
 export function createVehicle(
   type: VehicleType,

@@ -5,6 +5,7 @@ import prisma from "@/lib/prisma";
 import { Garage } from "@/models/garage";
 import type { GarageType } from "@/models/types";
 
+// Use case diagram: "Create Garages" (actor: Admin)
 /**
  * Use case "Create garages": make `count` garages of one type at once.
  * The IDs continue after the last garage of that type (C009 -> C010, C011).
@@ -43,6 +44,7 @@ export async function createGarages(
   return ids.length;
 }
 
+// Use case diagram: keeps garage status right for "Create Garages" (list) and "Choose available garage"; no use case of its own
 /**
  * Sets each garage to USED while one of its rentals is running today, otherwise AVAILABLE.
  * (A rental booked for a later date only makes the garage USED once it starts.)
@@ -65,12 +67,14 @@ export async function updateGarageStatuses(): Promise<void> {
   }
 }
 
+// Use case diagram: "Create Garages" (actor: Admin), the garage list on the same page
 /** All garages with an up-to-date status (admin garage page). */
 export async function listGarages() {
   await updateGarageStatuses();
   return prisma.garage.findMany({ orderBy: { id: "asc" } });
 }
 
+// Use case diagram: «include» "Choose available garage" (part of "New Rental")
 /**
  * Garages for the new rental form, each with its upcoming bookings,
  * so the form can show only the garages that are free for the chosen period.

@@ -3,6 +3,7 @@ import { MONTH_NAMES, type ReportRow } from "@/controllers/report-controller";
 import { today } from "@/lib/dates";
 import { formatRupiah } from "@/lib/format";
 
+// Use case diagram: "View rental report" (actor: Admin); «extend» "Per month", "Per day", "Per garage type", "Per tenant"
 // Page /admin/reports (admin only): per month, per day, per garage type, per tenant.
 export default async function ReportsPage({ searchParams }: PageProps<"/admin/reports">) {
   const params = await searchParams;

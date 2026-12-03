@@ -24,16 +24,19 @@ export class Rental {
     this.endDate = this.calculateEndDate();
   }
 
+  // Use case diagram: "New Rental" (limit for a daily rental)
   /** Max days for a daily rental = number of days in the start month (Feb = 28, Nov = 30). */
   static maxDailyDays(startDate: Date): number {
     return daysInMonth(startDate);
   }
 
+  // Use case diagram: "New Rental" (start date check)
   /** The start date may be today or later, never in the past. */
   static isValidStartDate(startDate: Date, today: Date): boolean {
     return !Number.isNaN(startDate.getTime()) && startDate >= today;
   }
 
+  // Use case diagram: "New Rental" (end date while choosing a free garage)
   /**
    * End date for a rental that has not been made yet (used to find free garages).
    * DAILY: start + number of days. MONTHLY: same date next month (28-31 days).
@@ -45,10 +48,12 @@ export class Rental {
     return addDays(startDate, Rental.checkedDays(days, startDate));
   }
 
+  // Use case diagram: "New Rental"
   calculateEndDate(): Date {
     return Rental.endDateFor(this.rentalType, this.days, this.startDate);
   }
 
+  // Use case diagram: «include» "Calculate total cost" (part of "New Rental")
   /** Rental cost + charging cost. Also stores each part on the object. */
   calculateTotal(): number {
     if (this.rentalType === "MONTHLY") {
@@ -65,11 +70,13 @@ export class Rental {
     return this.totalCost;
   }
 
+  // Use case diagram: "Extend rental" (only rentals running today can be extended)
   /** True if the rental covers this date (the end date itself is free again). */
   isActiveOn(date: Date): boolean {
     return this.startDate <= date && date < this.endDate;
   }
 
+  // Use case diagram: "New Rental" (helper for the days rule)
   /** Daily rentals must be between 1 and the number of days in the start month. */
   private static checkedDays(days: number | null, startDate: Date): number {
     const value = days ?? 0;

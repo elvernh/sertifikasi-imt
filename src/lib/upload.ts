@@ -4,6 +4,7 @@ import path from "path";
 
 const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads");
 
+// Use case diagram: «include» "Upload payment proof" (used by "New Rental" and "Extend rental")
 /** Saves the image and returns its URL, e.g. "/uploads/1700000000-bukti.png". */
 export async function saveUpload(file: FormDataEntryValue | null): Promise<string> {
   if (!(file instanceof File) || file.size === 0) {

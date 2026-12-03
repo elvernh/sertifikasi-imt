@@ -6,6 +6,7 @@ import { errorMessage, readText } from "@/lib/form";
 import { createSession } from "@/lib/session";
 import type { User } from "@/models/user";
 
+// Use case diagram: "Log in" (actor: Admin, Tenant)
 /** Login form: the controller checks email + password, then we start a session. */
 export async function login(formData: FormData): Promise<void> {
   const email = readText(formData, "email").toLowerCase();

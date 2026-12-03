@@ -27,6 +27,7 @@ type GarageOption = {
   bookings: { start: string; end: string }[];
 };
 
+// Use case diagram: "New Rental"; live preview of «include» "Choose available garage" and "Calculate total cost", file for «include» "Upload payment proof"
 export default function RentForm({ garages }: { garages: GarageOption[] }) {
   const [state, formAction, pending] = useActionState(createRental, { error: "" });
 

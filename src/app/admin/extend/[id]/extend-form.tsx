@@ -11,6 +11,7 @@ import { extendRental } from "./actions";
 
 type Props = { rentalId: number; oldEndDate: string; dailyPrice: number };
 
+// Use case diagram: "Extend rental"; live preview of «include» "Calculate remaining cost", file for «include» "Upload payment proof"
 export default function ExtendForm({ rentalId, oldEndDate, dailyPrice }: Props) {
   const [state, formAction, pending] = useActionState(extendRental, { error: "" });
   const [newEndDate, setNewEndDate] = useState("");

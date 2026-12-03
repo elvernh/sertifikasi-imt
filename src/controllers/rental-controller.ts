@@ -22,6 +22,7 @@ export type NewRentalInput = {
   garageId: string;
 };
 
+// Use case diagram: "New Rental" (helper: vehicle part of the form)
 /** Checks the vehicle part of the form. Throws if something is missing. */
 function checkVehicleInput(input: NewRentalInput): void {
   if (!input.brandModel) throw new Error("Merek dan tipe kendaraan wajib diisi.");
@@ -36,6 +37,7 @@ function checkVehicleInput(input: NewRentalInput): void {
   }
 }
 
+// Use case diagram: "New Rental" (actor: Tenant); «include» "Choose available garage", "Calculate total cost", "Upload payment proof"
 /**
  * Use case "New rental": check the form, calculate the total on the server,
  * then save the vehicle and the rental. Returns the saved rental's total.
@@ -110,6 +112,7 @@ export async function createRental(
   return rental.totalCost;
 }
 
+// Use case diagram: NOT on the diagram ("Sewa Saya" page: the tenant sees their rentals)
 /** All rentals of one tenant, newest first ("Sewa Saya" page). */
 export async function listTenantRentals(userId: number) {
   return prisma.rental.findMany({
@@ -119,6 +122,7 @@ export async function listTenantRentals(userId: number) {
   });
 }
 
+// Use case diagram: "Extend rental" (actor: Admin), step 1: rentals running today
 /** Rentals that are running today (step 1 of use case "Extend rental"). */
 export async function listRentalsActiveToday() {
   const rows = await prisma.rental.findMany({

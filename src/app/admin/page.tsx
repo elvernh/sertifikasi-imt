@@ -1,6 +1,7 @@
 import * as userController from "@/controllers/user-controller";
 import { approveTenant, rejectTenant } from "./actions";
 
+// Use case diagram: "Verify registration" (actor: Admin)
 // Page /admin (admin only, checked by the middleware): accept or reject new tenants.
 export default async function AdminPage() {
   const pending = await userController.listPendingTenants();

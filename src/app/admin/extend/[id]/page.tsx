@@ -4,6 +4,7 @@ import { formatDate } from "@/lib/dates";
 import { formatRupiah } from "@/lib/format";
 import ExtendForm from "./extend-form";
 
+// Use case diagram: "Extend rental" (actor: Admin), step 2
 // Page /admin/extend/[id] (admin only): step 2 of "Perpanjang Sewa".
 export default async function ExtendPage({ params }: PageProps<"/admin/extend/[id]">) {
   const { id } = await params;

@@ -5,6 +5,7 @@ import { formatDate } from "@/lib/dates";
 import { formatRupiah } from "@/lib/format";
 import { getSession } from "@/lib/session";
 
+// Use case diagram: NOT on the diagram ("Sewa Saya": approval status and my rentals)
 // Page /tenant (tenant only, checked by the middleware): approval status and "Sewa Saya".
 export default async function TenantPage({ searchParams }: PageProps<"/tenant">) {
   const { saved } = await searchParams;

@@ -8,6 +8,7 @@ import type { RentalType, VehicleType } from "@/models/types";
 
 type FormState = { error: string };
 
+// Use case diagram: "New Rental" (actor: Tenant)
 /** "Simpan Sewa" button: read the form, the controller checks, calculates and saves. */
 export async function createRental(_prev: FormState, formData: FormData): Promise<FormState> {
   const session = await requireTenant();

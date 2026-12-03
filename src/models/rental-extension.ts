@@ -18,6 +18,7 @@ export class RentalExtension {
     this.oldEndDate = rental.endDate;
   }
 
+  // Use case diagram: «include» "Calculate remaining cost" (part of "Extend rental")
   /**
    * Cost of extending from oldEndDate to newEndDate.
    * - Whole months (same date next month, like a monthly rental) cost 25 x daily price each.
@@ -38,6 +39,7 @@ export class RentalExtension {
     return { months, days, amount };
   }
 
+  // Use case diagram: «include» "Calculate remaining cost" (part of "Extend rental")
   /** Remaining cost to pay. The new end date must be after the old one. */
   calculateRemainingCost(): number {
     if (daysBetween(this.oldEndDate, this.newEndDate) < 1) {

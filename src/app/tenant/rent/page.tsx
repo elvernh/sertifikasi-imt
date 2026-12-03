@@ -4,6 +4,7 @@ import * as userController from "@/controllers/user-controller";
 import { getSession } from "@/lib/session";
 import RentForm from "./rent-form";
 
+// Use case diagram: "New Rental" (actor: Tenant)
 // Page /tenant/rent (tenant only): the form gets every garage with its bookings
 // and shows the ones that are free for the chosen period.
 export default async function RentPage() {

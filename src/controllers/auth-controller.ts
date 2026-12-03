@@ -13,6 +13,7 @@ export type RegisterInput = {
   password: string;
 };
 
+// Use case diagram: "Register" (actor: Tenant)
 /** Use case "Register": save a new tenant with status PENDING (waits for the admin). */
 export async function registerTenant(input: RegisterInput): Promise<void> {
   // 1. Check the form values
@@ -40,6 +41,7 @@ export async function registerTenant(input: RegisterInput): Promise<void> {
   });
 }
 
+// Use case diagram: "Log in" (actor: Admin, Tenant)
 /** Use case "Log in": returns the user if the email and password are right. */
 export async function checkLogin(email: string, password: string): Promise<User> {
   const row = await prisma.user.findUnique({ where: { email } });

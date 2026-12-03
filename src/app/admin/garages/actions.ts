@@ -6,6 +6,7 @@ import { requireAdmin } from "@/lib/auth";
 import { errorMessage, readNumber, readText } from "@/lib/form";
 import type { GarageType } from "@/models/types";
 
+// Use case diagram: "Create Garages" (actor: Admin)
 /** "Buat Garasi" form: the controller makes the garages and their IDs. */
 export async function createGarages(formData: FormData): Promise<void> {
   await requireAdmin();
